@@ -137,6 +137,7 @@
 
   function kemaskiniCarian() {
     simpanPilihan();
+    paparTempat();
     if (!kataManual) {
       var j = JENIS[pilihan.jenis];
       var kata = j ? [j.cari, lokasi(), pilihan.orang + ' orang', 'harga'].filter(Boolean).join(' ') : '';
@@ -170,6 +171,55 @@
     else if (!pilihan.negeri) hint = 'Pilih negeri supaya carian lebih tepat.';
     else hint = 'Tekan butang di bawah. Kata carian boleh diubah sendiri.';
     $('cariHint').textContent = hint;
+  }
+
+  // ---------- Direktori tempat (data/tempat.js) ----------
+  function telIntl(no) {
+    var d = String(no).replace(/\D/g, '');
+    if (d.indexOf('60') === 0) return d;
+    if (d.charAt(0) === '0') return '6' + d;
+    return d;
+  }
+  function paparTempat() {
+    var semua = Array.isArray(window.TEMPAT) ? window.TEMPAT : [];
+    var j = JENIS[pilihan.jenis];
+    var info = $('tempatInfo');
+    var kosong = $('tempatKosong');
+    if (!j || !pilihan.negeri) {
+      $('tempatTajuk').textContent = 'Tempat ditemui';
+      info.textContent = 'Pilih jenis tempat dan negeri untuk lihat senarai tempat beserta nombor kontak.';
+      $('tempatSenarai').innerHTML = '';
+      kosong.hidden = true;
+      return;
+    }
+    var hasil = semua.filter(function (t) { return t.jenis === pilihan.jenis && t.negeri === pilihan.negeri; })
+      .sort(function (a, b) { return (b.tahun || 0) - (a.tahun || 0); });
+    $('tempatTajuk').textContent = j.nama + ' di ' + pilihan.negeri + ' (' + hasil.length + ')';
+    info.textContent = 'Disemak ' + tarikhCantik(window.DISEMAK) + '. Nombor diambil dari sumber awam. Tekan "Sumber" untuk semak, dan sahkan dengan pemilik sebelum bayar deposit.';
+    kosong.hidden = hasil.length > 0;
+    kosong.textContent = 'Tiada ' + j.nama.toLowerCase() + ' di ' + pilihan.negeri + ' ditemui semasa carian. Cuba butang Google / TikTok di atas.';
+    $('tempatSenarai').innerHTML = hasil.map(function (t) {
+      var tel = t.telefon || [];
+      var lama = t.tahun && t.tahun < 2020;
+      var btn = [];
+      if (tel.length) {
+        btn.push('<a class="call" href="tel:+' + telIntl(tel[0]) + '">📞 Call</a>');
+        var mob = tel.filter(function (n) { return /^0?1/.test(String(n).replace(/\D/g, '')); })[0];
+        if (mob) btn.push('<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + telIntl(mob) + '">💬 WhatsApp</a>');
+      }
+      (t.sumber || []).forEach(function (s) {
+        btn.push('<a class="src" target="_blank" rel="noopener" href="' + esc(s.url) + '">🔗 ' + esc(s.label) + '</a>');
+      });
+      return '<li>' +
+        '<div class="tp-nama">' + j.ikon + ' ' + esc(t.nama) + '</div>' +
+        '<div class="tp-kaw">📍 ' + esc(t.kawasan) + '</div>' +
+        (tel.length ? '<div class="tp-tel">☎️ ' + tel.map(function (n) { return '<span class="nw">' + esc(n) + '</span>'; }).join(' · ') + '</div>' : '<div class="tp-nota">☎️ Tiada nombor dalam sumber</div>') +
+        (t.harga ? '<div class="tp-harga">💰 ' + esc(t.harga) + '</div>' : '') +
+        (t.nota ? '<div class="tp-nota">' + esc(t.nota) + '</div>' : '') +
+        (lama ? '<span class="tp-lama">Sumber ' + t.tahun + ': nombor mungkin dah tak aktif</span>' : '') +
+        '<div class="tp-btn">' + btn.join('') + '</div>' +
+        '</li>';
+    }).join('');
   }
 
   $('keKira').addEventListener('click', function () {

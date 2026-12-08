@@ -1,7 +1,7 @@
 // Service worker: simpan fail app supaya boleh buka tanpa internet.
 // Naikkan VERSI setiap kali fail app berubah.
-var VERSI = 'memancing-v1';
-var FAIL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json',
+var VERSI = 'memancing-v2';
+var FAIL = ['./', 'index.html', 'style.css', 'app.js', 'data/tempat.js', 'manifest.json',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
