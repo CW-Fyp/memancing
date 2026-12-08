@@ -2,7 +2,7 @@
 
 ## Ringkasan sistem
 Web app (PWA) memancing untuk telefon. HTML/CSS/JS biasa, tiada backend, tiada build.
-Repo: CW-Fyp/memancing → GitHub Pages: https://cw-fyp.github.io/memancing/
+Repo: CW-Fyp/memancing → **Live: https://memancing.unisoc.cc** (cPanel unisoc.cc, user unisoccc)
 
 3 tab:
 1. **Cari** — pilih bilangan orang (stepper + cepat 5/6/8/10), jenis (Kelong, Rumah Rakit, Bot, Pulau),
@@ -31,7 +31,15 @@ Repo: CW-Fyp/memancing → GitHub Pages: https://cw-fyp.github.io/memancing/
   Tiada server → data tak sync antara peranti.
 - Service worker: rangkaian dahulu, cache bila offline. **Naikkan `VERSI` dalam sw.js setiap kali ubah fail.**
 - Semua path relatif supaya jalan di subfolder GitHub Pages `/memancing/` atau subdomain cPanel.
-- Hosting: pengguna nak upload ke cPanel (HTML statik, tiada PHP perlu). ZIP disusun dengan fail di root.
+- Hosting cPanel (Jimat Hosting, home /home2/unisoccc, shell noshell):
+  - Subdomain memancing.unisoc.cc → docroot `public_html/memancing.unisoc.cc` (SSL AutoSSL aktif).
+  - Git Version Control: klon `~/repositories/memancing` dari GitHub (repo awam). `.cpanel.yml` salin fail app ke docroot.
+  - Auto deploy: cron `*/10 * * * * /bin/bash $HOME/memancing-autodeploy.sh` → git fetch, jika ada commit baru:
+    reset ke origin/main + salin fail + log ke `~/memancing-autodeploy.log`. Skrip hanya di pelayan (corak sama kota-liar).
+  - Aliran kerja: ubah → push ke GitHub main → live dalam ≤10 minit. Ingat naikkan VERSI dalam sw.js.
+  - Database MySQL `unisoccc_memancing`, user `unisoccc_memancing` (ALL PRIVILEGES). Kata laluan dalam
+    `~/memancing-db.txt` di pelayan sahaja — JANGAN masuk GitHub. App belum guna database.
+  - Fail baru dalam app perlu ditambah dalam senarai cp di `.cpanel.yml` DAN `~/memancing-autodeploy.sh`.
 - Direktori: nombor hanya dimasukkan jika tertera di sumber. Tiada nombor = papar "Tiada nombor dalam sumber".
   qlista.com tak boleh dibaca terus (robots), data diambil dari petikan carian.
 
@@ -42,7 +50,10 @@ Repo: CW-Fyp/memancing → GitHub Pages: https://cw-fyp.github.io/memancing/
 - 2026-12-08 (v2): Tambah direktori tempat (41 entri, 4 jenis × 4 negeri) dengan Call/WhatsApp/Sumber. Diuji.
   Liputan: Kedah 12, P. Pinang 9, Perlis 3 (tiada kelong/rakit ditemui), Perak 17.
 
+- 2026-12-08 (v2.1): Live di memancing.unisoc.cc, GitHub → cPanel auto deploy (cron 10 minit), database dicipta.
+
 ## Isu tertunggak / cadangan
+- Database belum digunakan (cadangan: sync rekod trip antara kawan).
 - Nombor tidak disahkan dengan menelefon; sebahagian sumber lama (2012–2017).
 - Perlis: tiada kelong / rumah rakit ditemui.
 - Tiada backup/eksport data (kalau clear browser, rekod hilang).
