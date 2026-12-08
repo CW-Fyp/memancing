@@ -1,0 +1,16 @@
+{
+  "name": "Memancing - Cari, Kira & Rekod",
+  "short_name": "Memancing",
+  "description": "Cari tempat memancing, kira kos seorang dan catat rekod trip.",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe6",
+  "theme_color": "#0b3d5c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3d5c">
+  <meta name="description" content="Cari tempat memancing, kira kos seorang dan catat rekod trip memancing.">
+  <title>Memancing</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎣 Memancing</h1>
+    <p>Cari tempat · Kira kos · Rekod trip</p>
+  </header>
+
+  <main>
+    <!-- ============ TAB 1: CARI ============ -->
+    <section id="tab-cari" class="tab active" aria-labelledby="nav-cari">
+      <div class="card">
+        <h2>Berapa orang?</h2>
+        <div class="stepper">
+          <button type="button" class="step" data-step="-1" aria-label="Kurang">−</button>
+          <output id="orang" aria-live="polite">5</output>
+          <button type="button" class="step" data-step="1" aria-label="Tambah">+</button>
+        </div>
+        <div class="chips" id="orangCepat">
+          <button type="button" class="chip" data-n="5">5</button>
+          <button type="button" class="chip" data-n="6">6</button>
+          <button type="button" class="chip" data-n="8">8</button>
+          <button type="button" class="chip" data-n="10">10</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Jenis tempat</h2>
+        <div class="grid4" id="jenisPilih">
+          <button type="button" class="opt" data-jenis="kelong"><span>🏠</span>Kelong</button>
+          <button type="button" class="opt" data-jenis="rakit"><span>🛖</span>Rumah Rakit</button>
+          <button type="button" class="opt" data-jenis="bot"><span>🚤</span>Bot</button>
+          <button type="button" class="opt" data-jenis="pulau"><span>🏝️</span>Pulau</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Negeri</h2>
+        <div class="chips" id="negeriPilih">
+          <button type="button" class="chip" data-negeri="Kedah">Kedah</button>
+          <button type="button" class="chip" data-negeri="Pulau Pinang">Pulau Pinang</button>
+          <button type="button" class="chip" data-negeri="Perlis">Perlis</button>
+          <button type="button" class="chip" data-negeri="Perak">Perak</button>
+        </div>
+        <label class="field">Kawasan (tak wajib)
+          <input type="text" id="kawasan" placeholder="Contoh: Lumut, Kuala Kedah, Kuala Perlis">
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Cari di</h2>
+        <label class="field">Kata carian
+          <input type="text" id="kataCarian" autocomplete="off">
+        </label>
+        <p class="hint" id="cariHint">Pilih jenis tempat dan negeri dahulu.</p>
+        <div class="grid2">
+          <a class="btn-search g" id="cGoogle" target="_blank" rel="noopener">🔎 Google</a>
+          <a class="btn-search m" id="cMaps" target="_blank" rel="noopener">📍 Google Maps</a>
+          <a class="btn-search t" id="cTiktok" target="_blank" rel="noopener">🎵 TikTok</a>
+          <a class="btn-search y" id="cYoutube" target="_blank" rel="noopener">▶️ YouTube</a>
+        </div>
+        <button type="button" class="btn-ghost" id="keKira">Teruskan ke Kira Kos →</button>
+      </div>
+    </section>
+
+    <!-- ============ TAB 2: KIRA KOS ============ -->
+    <section id="tab-kira" class="tab" aria-labelledby="nav-kira" hidden>
+      <div class="card">
+        <h2>Kira kos seorang</h2>
+        <label class="field">Bilangan orang
+          <input type="number" id="kOrang" min="1" max="100" inputmode="numeric" value="5">
+        </label>
+        <label class="field">Sewa bot / kelong / rakit (RM)
+          <input type="number" class="kos" id="kSewa" min="0" step="0.01" inputmode="decimal" placeholder="0">
+        </label>
+        <label class="field">Umpan & ais (RM)
+          <input type="number" class="kos" id="kUmpan" min="0" step="0.01" inputmode="decimal" placeholder="0">
+        </label>
+        <label class="field">Minyak & tol (RM)
+          <input type="number" class="kos" id="kMinyak" min="0" step="0.01" inputmode="decimal" placeholder="0">
+        </label>
+        <label class="field">Makan (RM)
+          <input type="number" class="kos" id="kMakan" min="0" step="0.01" inputmode="decimal" placeholder="0">
+        </label>
+        <label class="field">Lain-lain (RM)
+          <input type="number" class="kos" id="kLain" min="0" step="0.01" inputmode="decimal" placeholder="0">
+        </label>
+      </div>
+      <div class="card result">
+        <div><small>Jumlah kos</small><strong id="kJumlah">RM 0.00</strong></div>
+        <div><small>Seorang</small><strong id="kSeorang" class="big">RM 0.00</strong></div>
+      </div>
+      <button type="button" class="btn-primary" id="kSimpan">💾 Simpan sebagai rekod trip</button>
+    </section>
+
+    <!-- ============ TAB 3: REKOD ============ -->
+    <section id="tab-rekod" class="tab" aria-labelledby="nav-rekod" hidden>
+      <div class="stats">
+        <div><small>Trip</small><strong id="sTrip">0</strong></div>
+        <div><small>Jumlah belanja</small><strong id="sBelanja">RM 0</strong></div>
+        <div><small>Purata seorang</small><strong id="sPurata">RM 0</strong></div>
+      </div>
+
+      <form class="card" id="formRekod" autocomplete="off">
+        <h2 id="formTajuk">Tambah rekod trip</h2>
+        <input type="hidden" id="rId">
+        <div class="row2">
+          <label class="field">Tarikh
+            <input type="date" id="rTarikh" required>
+          </label>
+          <label class="field">Orang
+            <input type="number" id="rOrang" min="1" max="100" inputmode="numeric" required>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field">Jenis
+            <select id="rJenis" required>
+              <option value="kelong">Kelong</option>
+              <option value="rakit">Rumah Rakit</option>
+              <option value="bot">Bot</option>
+              <option value="pulau">Pulau</option>
+            </select>
+          </label>
+          <label class="field">Negeri
+            <select id="rNegeri" required>
+              <option>Kedah</option>
+              <option>Pulau Pinang</option>
+              <option>Perlis</option>
+              <option>Perak</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Nama tempat / tekong
+          <input type="text" id="rTempat" placeholder="Contoh: Kelong Pak Mat, Lumut">
+        </label>
+        <label class="field">Jumlah kos (RM)
+          <input type="number" id="rKos" min="0" step="0.01" inputmode="decimal" placeholder="0">
+        </label>
+        <label class="field">Hasil tangkapan
+          <input type="text" id="rIkan" placeholder="Contoh: 3 siakap, 10 kerapu">
+        </label>
+        <label class="field">Catatan
+          <textarea id="rCatatan" rows="2" placeholder="Cuaca, umpan, pengalaman..."></textarea>
+        </label>
+        <div class="btnrow">
+          <button type="submit" class="btn-primary" id="rSimpan">Simpan</button>
+          <button type="button" class="btn-ghost" id="rBatal" hidden>Batal</button>
+        </div>
+      </form>
+
+      <h2 class="list-title">Senarai trip</h2>
+      <p class="empty" id="kosong">Belum ada rekod. Tambah trip pertama di atas.</p>
+      <ul class="list" id="senarai"></ul>
+    </section>
+  </main>
+
+  <nav class="bottomnav" role="tablist">
+    <button type="button" id="nav-cari" class="active" data-tab="cari" role="tab"><span>🔎</span>Cari</button>
+    <button type="button" id="nav-kira" data-tab="kira" role="tab"><span>🧮</span>Kira Kos</button>
+    <button type="button" id="nav-rekod" data-tab="rekod" role="tab"><span>📒</span>Rekod</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
