@@ -1,0 +1,697 @@
+{
+ "disemak": "2026-12-08",
+ "tempat": [
+  {
+   "nama": "Fishing Trip Langkawi (private charter)",
+   "jenis": "bot",
+   "negeri": "Kedah",
+   "kawasan": "Langkawi",
+   "telefon": [
+    "016-443 5128"
+   ],
+   "harga": "Dari RM1,800 sebot (maks 6 orang), 4–6 jam",
+   "sumber": [
+    {
+     "label": "langkawifishingtrip.com",
+     "url": "https://langkawifishingtrip.com/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Eagle Cruise – Langkawi Private Fishing",
+   "jenis": "bot",
+   "negeri": "Kedah",
+   "kawasan": "Royal Langkawi Yacht Club, Kuah",
+   "telefon": [
+    "010-533 8687"
+   ],
+   "harga": "Dari RM2,000, 6 jam (speedboat / katamaran)",
+   "sumber": [
+    {
+     "label": "eaglecruise.com.my",
+     "url": "https://eaglecruise.com.my/langkawi-private-fishing-trips-fun-fishing-experience-in-langkawi/"
+    }
+   ],
+   "tahun": 2025
+  },
+  {
+   "nama": "Langkawi Expedition – Fun Fishing Kilim",
+   "jenis": "bot",
+   "negeri": "Kedah",
+   "kawasan": "Jeti Kilim, Langkawi",
+   "telefon": [],
+   "harga": "RM650",
+   "nota": "Tempahan melalui butang WhatsApp di laman sumber.",
+   "sumber": [
+    {
+     "label": "langkawiexpedition.com",
+     "url": "https://www.langkawiexpedition.com/blog/fun-fishing-langkawi-mangrove-guide"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Tekong Yazid – Pancing Tuas Payar",
+   "jenis": "pulau",
+   "negeri": "Kedah",
+   "kawasan": "Jeti Kubang Rotan, Kuala Kedah → Pulau Payar",
+   "telefon": [
+    "019-414 9223"
+   ],
+   "harga": "RM600 siang (6 orang) · RM1,500 24 jam (10 orang)",
+   "sumber": [
+    {
+     "label": "umpan.com.my",
+     "url": "https://www.umpan.com.my/tekong-yazid-tekong-tenggiri-pulau-payar/"
+    }
+   ],
+   "tahun": 2019
+  },
+  {
+   "nama": "Bot Daud – Tuas Pulau Payar",
+   "jenis": "pulau",
+   "negeri": "Kedah",
+   "kawasan": "Kuala Kedah → Pulau Payar",
+   "telefon": [
+    "017-494 1329"
+   ],
+   "harga": "RM730 (trip Nov 2024)",
+   "sumber": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/watch?v=Blt0DvagqxY"
+    }
+   ],
+   "tahun": 2024
+  },
+  {
+   "nama": "Tekong Jan – Tuas Selatan Pulau Payar",
+   "jenis": "pulau",
+   "negeri": "Kedah",
+   "kawasan": "Kuala Kedah → Pulau Payar",
+   "telefon": [
+    "011-2145 8099"
+   ],
+   "harga": "RM750 (trip Feb 2025)",
+   "sumber": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/watch?v=42Ig4gToxQI"
+    }
+   ],
+   "tahun": 2025
+  },
+  {
+   "nama": "Bot Pak Ya – Tuas Pulau Payar",
+   "jenis": "pulau",
+   "negeri": "Kedah",
+   "kawasan": "Kubang Rotan, Kuala Kedah",
+   "telefon": [
+    "017-533 0525"
+   ],
+   "sumber": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/watch?v=4hm59dN0U9E"
+    }
+   ],
+   "tahun": 2024
+  },
+  {
+   "nama": "Kelong Celoreng",
+   "jenis": "kelong",
+   "negeri": "Kedah",
+   "kawasan": "Tanjung Dawai, Kuala Muda",
+   "telefon": [
+    "018-466 8707",
+    "018-376 4510"
+   ],
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-rumah-rakit-kelong-tanjung-dawai-kedah/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong Iwan",
+   "jenis": "kelong",
+   "negeri": "Kedah",
+   "kawasan": "Tanjung Dawai, Kuala Muda",
+   "telefon": [
+    "016-509 7861"
+   ],
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-rumah-rakit-kelong-tanjung-dawai-kedah/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong Rakit Merdeka",
+   "jenis": "rakit",
+   "negeri": "Kedah",
+   "kawasan": "Bujang / Segantang Garam, Sungai Petani",
+   "telefon": [
+    "012-456 5471"
+   ],
+   "nota": "Tempahan: Beh.",
+   "sumber": [
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/kakpeahkelong/"
+    }
+   ],
+   "tahun": 2025
+  },
+  {
+   "nama": "Kelong / Rumah Rakit Sham",
+   "jenis": "rakit",
+   "negeri": "Kedah",
+   "kawasan": "Teluk Bayu, Sungai Petani",
+   "telefon": [],
+   "harga": "RM30 (menurut video)",
+   "nota": "Tiada nombor dalam sumber.",
+   "sumber": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/watch?v=xJ2toWP2UDA"
+    }
+   ],
+   "tahun": 2024
+  },
+  {
+   "nama": "Rumah Bot Seri Mahawangsa (tasik)",
+   "jenis": "rakit",
+   "negeri": "Kedah",
+   "kawasan": "Tasik Pedu, Kuala Nerang",
+   "telefon": [],
+   "nota": "Rumah bot air tawar. Tiada nombor dalam sumber.",
+   "sumber": [
+    {
+     "label": "Sinar Harian",
+     "url": "https://www.sinarharian.com.my/article/172377/edisi/tempahan-hampir-penuh-hingga-disember"
+    }
+   ],
+   "tahun": 2021
+  },
+  {
+   "nama": "Kelong Faiz",
+   "jenis": "kelong",
+   "negeri": "Pulau Pinang",
+   "kawasan": "Pulau Aman (bot dari Jeti Batu Musang)",
+   "telefon": [
+    "019-490 5174"
+   ],
+   "harga": "RM35 siang / RM35 malam · RM60 24 jam (min 3 orang)",
+   "sumber": [
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/kelongfaizpulauaman/"
+    },
+    {
+     "label": "Utusan (Dis 2026)",
+     "url": "https://www.utusan.com.my/nasional/2026/12/memancing-di-kelong-tarikan-baharu-cuti-sekolah/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong Unit Pulau Aman",
+   "jenis": "kelong",
+   "negeri": "Pulau Pinang",
+   "kawasan": "Pulau Aman",
+   "telefon": [
+    "013-744 6258"
+   ],
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-kelong-pancing-di-pulau-aman-penang-2026/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong YBT Pulau Aman",
+   "jenis": "kelong",
+   "negeri": "Pulau Pinang",
+   "kawasan": "Pulau Aman",
+   "telefon": [
+    "019-409 0945",
+    "011-4074 0346"
+   ],
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-kelong-pancing-di-pulau-aman-penang-2026/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong Pakcik Pulau Aman",
+   "jenis": "kelong",
+   "negeri": "Pulau Pinang",
+   "kawasan": "Pulau Aman",
+   "telefon": [
+    "017-417 5610"
+   ],
+   "sumber": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/watch?v=jIbIc5pojSs"
+    }
+   ],
+   "tahun": 2024
+  },
+  {
+   "nama": "Atri Pro Fishing Charter",
+   "jenis": "bot",
+   "negeri": "Pulau Pinang",
+   "kawasan": "Tanjung Tokong / Jeti Batu Uban",
+   "telefon": [
+    "014-834 3972"
+   ],
+   "nota": "Inshore, deep sea & jigging, termasuk Tukun Perak.",
+   "sumber": [
+    {
+     "label": "atriprofishing.com",
+     "url": "https://atriprofishing.com/"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/atriprofishing/"
+    }
+   ],
+   "tahun": 2025
+  },
+  {
+   "nama": "Penang Boat Service – Abdul Rahim Kassim",
+   "jenis": "bot",
+   "negeri": "Pulau Pinang",
+   "kawasan": "Teluk Bahang (trip ke Pantai Kerachut)",
+   "telefon": [
+    "019-493 5405",
+    "017-497 4583"
+   ],
+   "sumber": [
+    {
+     "label": "Blog",
+     "url": "http://penangboatservice.blogspot.com/"
+    }
+   ],
+   "tahun": 2014
+  },
+  {
+   "nama": "Chalet & bot ke sangkar ikan Pulau Aman",
+   "jenis": "pulau",
+   "negeri": "Pulau Pinang",
+   "kawasan": "Pulau Aman (jeti di Bukit Tambun)",
+   "telefon": [
+    "019-409 0945",
+    "019-401 5570",
+    "04-530 6501"
+   ],
+   "sumber": [
+    {
+     "label": "gocuti (blog)",
+     "url": "https://gocuti.wordpress.com/2014/06/06/pulau-aman/"
+    }
+   ],
+   "tahun": 2014
+  },
+  {
+   "nama": "Bot Biru – Afizan Arifin (Pulau Kendi / Rimau)",
+   "jenis": "pulau",
+   "negeri": "Pulau Pinang",
+   "kawasan": "Jeti Kuala Sungai Burung, Balik Pulau",
+   "telefon": [],
+   "nota": "Trip ke Pulau Kendi, Pulau Rimau & kapal karam. Tiada nombor dalam sumber.",
+   "sumber": [
+    {
+     "label": "Kosmo",
+     "url": "https://www.kosmo.com.my/2022/08/13/kemahiran-pengail-diuji-di-port-kapal-karam/"
+    }
+   ],
+   "tahun": 2022
+  },
+  {
+   "nama": "Sangkar ikan Pulau Jerejak",
+   "jenis": "rakit",
+   "negeri": "Pulau Pinang",
+   "kawasan": "Bot dari Jeti Sungai Gelugor (20 minit)",
+   "telefon": [],
+   "nota": "Memancing di celah sangkar, bukan dalam sangkar. Tiada nombor dalam sumber.",
+   "sumber": [
+    {
+     "label": "Kosmo",
+     "url": "https://www.kosmo.com.my/?p=855860"
+    }
+   ],
+   "tahun": 2024
+  },
+  {
+   "nama": "Sam Kreatif Dinamik – Sewa bot pancing & candat sotong",
+   "jenis": "bot",
+   "negeri": "Perlis",
+   "kawasan": "Kuala Perlis / Kuala Sanglang",
+   "telefon": [
+    "019-477 0805",
+    "012-566 4130",
+    "04-976 2804"
+   ],
+   "harga": "Tukun Perlis RM500 · Candat sotong RM450 (5 orang)",
+   "nota": "Hassan / Ari. Bot di bawah Kelab Memancing & Rekreasi Negeri Perlis.",
+   "sumber": [
+    {
+     "label": "samkreatifdinamik.com",
+     "url": "https://www.samkreatifdinamik.com/memancing-mencandat-sotong/"
+    },
+    {
+     "label": "Perkhidmatan",
+     "url": "http://www.samkreatifdinamik.com/service/"
+    }
+   ],
+   "tahun": 2017
+  },
+  {
+   "nama": "Sam Kreatif Dinamik – Pakej pulau",
+   "jenis": "pulau",
+   "negeri": "Perlis",
+   "kawasan": "Kuala Perlis → Pulau Paku, Pulau Lima, Langkawi, Pulau Payar",
+   "telefon": [
+    "019-477 0805",
+    "012-566 4130"
+   ],
+   "harga": "Pagi–petang: Langkawi RM700, Pulau Payar RM750 · 2H1M: Pulau Paku RM650, Pulau Lima RM750",
+   "sumber": [
+    {
+     "label": "samkreatifdinamik.com",
+     "url": "https://www.samkreatifdinamik.com/memancing-mencandat-sotong/"
+    }
+   ],
+   "tahun": 2017
+  },
+  {
+   "nama": "Albert – Tukun Perak",
+   "jenis": "bot",
+   "negeri": "Perlis",
+   "kawasan": "Jeti Kuala Perlis",
+   "telefon": [
+    "012-550 4288"
+   ],
+   "sumber": [
+    {
+     "label": "Angler's File (blog)",
+     "url": "http://anglersfile.blogspot.com/p/fishing-locationmalaysia-lokasi-pancing.html"
+    }
+   ],
+   "tahun": 2013
+  },
+  {
+   "nama": "Kelong Bayu Laut",
+   "jenis": "kelong",
+   "negeri": "Perak",
+   "kawasan": "Kg Telaga Nenas, Ayer Tawar",
+   "telefon": [
+    "019-745 3531",
+    "017-690 7912"
+   ],
+   "nota": "Nazri / AJ.",
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-spot-pancing-rumah-rakit-kelong-telaga-nenas-ayer-tawar-perak/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong Rumah Rakit Atok",
+   "jenis": "kelong",
+   "negeri": "Perak",
+   "kawasan": "Telaga Nenas, Ayer Tawar",
+   "telefon": [
+    "017-536 3908",
+    "017-450 0789"
+   ],
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-spot-pancing-rumah-rakit-kelong-telaga-nenas-ayer-tawar-perak/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong Pak Lang Azmi",
+   "jenis": "kelong",
+   "negeri": "Perak",
+   "kawasan": "Kg Telaga Nenas",
+   "telefon": [
+    "016-518 1005"
+   ],
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-spot-pancing-rumah-rakit-kelong-telaga-nenas-ayer-tawar-perak/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "J Kelong @ Nazri Kelong",
+   "jenis": "kelong",
+   "negeri": "Perak",
+   "kawasan": "Telaga Nenas",
+   "telefon": [
+    "016-252 6123"
+   ],
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-spot-pancing-rumah-rakit-kelong-telaga-nenas-ayer-tawar-perak/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong Raja",
+   "jenis": "kelong",
+   "negeri": "Perak",
+   "kawasan": "Telaga Nenas",
+   "telefon": [
+    "019-574 8881"
+   ],
+   "nota": "Khairulhelmi.",
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-spot-pancing-rumah-rakit-kelong-telaga-nenas-ayer-tawar-perak/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong Mustafa Kamal",
+   "jenis": "kelong",
+   "negeri": "Perak",
+   "kawasan": "Kg Telaga Nenas",
+   "telefon": [
+    "011-3537 1237"
+   ],
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-spot-pancing-rumah-rakit-kelong-telaga-nenas-ayer-tawar-perak/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Nenasti Yard (Kelong)",
+   "jenis": "kelong",
+   "negeri": "Perak",
+   "kawasan": "Telaga Nenas",
+   "telefon": [
+    "014-322 0795"
+   ],
+   "sumber": [
+    {
+     "label": "qlista.com",
+     "url": "https://qlista.com/lists/senarai-spot-pancing-rumah-rakit-kelong-telaga-nenas-ayer-tawar-perak/"
+    }
+   ],
+   "tahun": 2026
+  },
+  {
+   "nama": "Kelong Batu Undan",
+   "jenis": "kelong",
+   "negeri": "Perak",
+   "kawasan": "Jeti Kg Baru, Ayer Tawar (Sg Dinding)",
+   "telefon": [],
+   "harga": "Min RM200 (≤5 orang), +RM40 seorang, maks 10 orang RM400 / 24 jam",
+   "nota": "Tiada nombor dalam sumber.",
+   "sumber": [
+    {
+     "label": "Blog harga",
+     "url": "http://kelongbatuundan.blogspot.com/p/harga-kami.html"
+    }
+   ],
+   "tahun": 2012
+  },
+  {
+   "nama": "Rumah Rakit Ukhuwah",
+   "jenis": "rakit",
+   "negeri": "Perak",
+   "kawasan": "Kg Telaga Nenas, Lumut",
+   "telefon": [
+    "018-237 4155",
+    "016-234 0992"
+   ],
+   "sumber": [
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/p/Rumah-Rakit-Ukhuwah-100076173643540/"
+    }
+   ],
+   "tahun": 2025
+  },
+  {
+   "nama": "Rumah Rakit Gapis Aqua Games",
+   "jenis": "rakit",
+   "negeri": "Perak",
+   "kawasan": "Telaga Nenas, Ayer Tawar",
+   "telefon": [],
+   "nota": "Bot 10 minit dari jeti. Tiada nombor dalam sumber.",
+   "sumber": [
+    {
+     "label": "Kosmo",
+     "url": "https://www.kosmo.com.my/?p=736307"
+    }
+   ],
+   "tahun": 2024
+  },
+  {
+   "nama": "Rumah Rakit Kuala Trong",
+   "jenis": "rakit",
+   "negeri": "Perak",
+   "kawasan": "Muara Sg Tiram, Kuala Trong (Matang, Taiping)",
+   "telefon": [
+    "012-505 6304"
+   ],
+   "harga": "RM600 semalam, maks 8 orang",
+   "nota": "Cikgu Khairul.",
+   "sumber": [
+    {
+     "label": "kualasepetang.com",
+     "url": "http://www.kualasepetang.com/2017/01/pakej-memancing-rumah-rakit-kuala-trong.html"
+    }
+   ],
+   "tahun": 2017
+  },
+  {
+   "nama": "Rumah Rakit Toknan",
+   "jenis": "rakit",
+   "negeri": "Perak",
+   "kawasan": "Sungai Perak, Teluk Intan",
+   "telefon": [],
+   "nota": "3 bilik (10 dewasa), ada sewa bot udang galah. Tiada nombor dalam sumber.",
+   "sumber": [
+    {
+     "label": "Malaysiaaktif",
+     "url": "https://malaysiaaktif.my/2022/12/rasai-pengalaman-memancing-di-rumah-rakit-teluk-intan/"
+    }
+   ],
+   "tahun": 2022
+  },
+  {
+   "nama": "Ar Rayyan Boat Charter",
+   "jenis": "bot",
+   "negeri": "Perak",
+   "kawasan": "Lumut",
+   "telefon": [
+    "013-433 3737"
+   ],
+   "nota": "Fishing trip Pulau Sembilan & Pulau Jarak.",
+   "sumber": [
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/GoldenPillowAngler/"
+    }
+   ],
+   "tahun": 2025
+  },
+  {
+   "nama": "Bot Pancing Azhar Kingfisher",
+   "jenis": "bot",
+   "negeri": "Perak",
+   "kawasan": "Lumut / Pangkor / Pulau Sembilan",
+   "telefon": [
+    "017-833 7212",
+    "012-531 4779"
+   ],
+   "harga": "Pangkor 12 jam RM650 · P. Sembilan 12 jam RM800 (4–6 orang)",
+   "sumber": [
+    {
+     "label": "Blog",
+     "url": "http://azharbotpancing.blogspot.com/2012/10/bot.html"
+    }
+   ],
+   "tahun": 2012
+  },
+  {
+   "nama": "Trip Memancing Pulau Pangkor & Pulau Jarak",
+   "jenis": "pulau",
+   "negeri": "Perak",
+   "kawasan": "Pulau Pangkor",
+   "telefon": [
+    "019-520 8810"
+   ],
+   "nota": "Tekong Faishah Nayan.",
+   "sumber": [
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/tripmemancingpulaupangkor/"
+    }
+   ],
+   "tahun": 2025
+  },
+  {
+   "nama": "Ex-Navy Anglers – Tekong AD (Awang)",
+   "jenis": "pulau",
+   "negeri": "Perak",
+   "kawasan": "Teluk Muroh, Lumut → Pulau Sembilan / Jarak",
+   "telefon": [
+    "019-574 8722"
+   ],
+   "sumber": [
+    {
+     "label": "Blog senarai tekong",
+     "url": "http://goldenson-penang.blogspot.com/2014/04/senarai-tekong-bot-pancing-seluruh.html"
+    }
+   ],
+   "tahun": 2014
+  },
+  {
+   "nama": "Bot Pak Anuar & Ruzaidi Adi",
+   "jenis": "pulau",
+   "negeri": "Perak",
+   "kawasan": "Pulau Pangkor → Pulau Sembilan",
+   "telefon": [],
+   "nota": "Bot kayu 8–10 orang, ada kabin & tandas. Tiada nombor dalam sumber.",
+   "sumber": [
+    {
+     "label": "Kosmo (Feb 2025)",
+     "url": "https://www.kosmo.com.my/2025/02/13/warna-warni-pancingan-di-pulau-sembilan/"
+    }
+   ],
+   "tahun": 2025
+  }
+ ]
+}

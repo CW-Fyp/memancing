@@ -1,7 +1,9 @@
 ---
 # Deploy automatik dalam cPanel (Git Version Control > Manage > Pull or Deploy > Deploy HEAD Commit)
 # Salin fail app sahaja ke folder subdomain memancing.unisoc.cc (CLAUDE.md & .git tidak disalin).
+# api/config.php (kata laluan DB & admin) diurus terus di pelayan, bukan GitHub.
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/memancing.unisoc.cc/
-    - /bin/cp -R index.html style.css app.js sw.js manifest.json icons data $DEPLOYPATH
+    - /bin/cp -R index.html admin.html style.css app.js sw.js manifest.json icons data api $DEPLOYPATH
+    - /bin/rm -f ${DEPLOYPATH}api/config.sample.php ${DEPLOYPATH}data/tempat.js

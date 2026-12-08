@@ -1,7 +1,7 @@
 /* Memancing — app.js
  * Tab 1 Cari: jana pautan carian Google / Maps / TikTok / YouTube
  * Tab 2 Kira Kos: jumlah kos ÷ bilangan orang
- * Tab 3 Rekod: simpan trip dalam localStorage (dalam telefon sahaja)
+ * Tab 3 Rekod: telefon (localStorage) atau kumpulan (database melalui api/api.php)
  */
 (function () {
   'use strict';
@@ -173,15 +173,41 @@
     $('cariHint').textContent = hint;
   }
 
-  // ---------- Direktori tempat (data/tempat.js) ----------
+  // ---------- API ----------
+  var API = 'api/api.php';
+  function api(tindakan, opsyen) {
+    opsyen = opsyen || {};
+    var headers = { 'Accept': 'application/json' };
+    if (opsyen.kod) headers['X-Kod'] = opsyen.kod;
+    var init = { method: opsyen.body ? 'POST' : 'GET', headers: headers, cache: 'no-store' };
+    if (opsyen.body) { headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opsyen.body); }
+    return fetch(API + '?a=' + encodeURIComponent(tindakan), init).then(function (res) {
+      return res.json().catch(function () { return { ok: false, ralat: 'Respons pelayan tidak sah' }; });
+    }, function () { return { ok: false, ralat: 'Tiada sambungan internet', offline: true }; })
+      .then(function (d) { if (!d || !d.ok) throw new Error((d && d.ralat) || 'Ralat'); return d; });
+  }
+
+  // ---------- Direktori tempat (database, sandaran data/tempat.json) ----------
+  var TEMPAT = [];
+  var DISEMAK = '';
+  var tempatDariServer = false;
   function telIntl(no) {
     var d = String(no).replace(/\D/g, '');
     if (d.indexOf('60') === 0) return d;
     if (d.charAt(0) === '0') return '6' + d;
     return d;
   }
+  function muatTempat() {
+    return api('tempat').then(function (d) {
+      TEMPAT = d.tempat || []; DISEMAK = d.disemak || ''; tempatDariServer = true;
+    }).catch(function () {
+      return fetch('data/tempat.json').then(function (r) { return r.json(); }).then(function (d) {
+        TEMPAT = d.tempat || []; DISEMAK = d.disemak || ''; tempatDariServer = false;
+      }).catch(function () { TEMPAT = []; });
+    }).then(paparTempat);
+  }
+  var SEBAB = ['Nombor tak aktif', 'Nombor salah', 'Tempat dah tutup', 'Maklumat lain salah'];
   function paparTempat() {
-    var semua = Array.isArray(window.TEMPAT) ? window.TEMPAT : [];
     var j = JENIS[pilihan.jenis];
     var info = $('tempatInfo');
     var kosong = $('tempatKosong');
@@ -192,10 +218,12 @@
       kosong.hidden = true;
       return;
     }
-    var hasil = semua.filter(function (t) { return t.jenis === pilihan.jenis && t.negeri === pilihan.negeri; })
+    var hasil = TEMPAT.filter(function (t) { return t.jenis === pilihan.jenis && t.negeri === pilihan.negeri; })
       .sort(function (a, b) { return (b.tahun || 0) - (a.tahun || 0); });
     $('tempatTajuk').textContent = j.nama + ' di ' + pilihan.negeri + ' (' + hasil.length + ')';
-    info.textContent = 'Disemak ' + tarikhCantik(window.DISEMAK) + '. Nombor diambil dari sumber awam. Tekan "Sumber" untuk semak, dan sahkan dengan pemilik sebelum bayar deposit.';
+    info.textContent = (DISEMAK ? 'Dikemas kini ' + tarikhCantik(DISEMAK) + '. ' : '') +
+      'Nombor diambil dari sumber awam. Tekan "Sumber" untuk semak, dan sahkan dengan pemilik sebelum bayar deposit.' +
+      (tempatDariServer ? '' : ' (Mod offline: senarai simpanan)');
     kosong.hidden = hasil.length > 0;
     kosong.textContent = 'Tiada ' + j.nama.toLowerCase() + ' di ' + pilihan.negeri + ' ditemui semasa carian. Cuba butang Google / TikTok di atas.';
     $('tempatSenarai').innerHTML = hasil.map(function (t) {
@@ -210,6 +238,11 @@
       (t.sumber || []).forEach(function (s) {
         btn.push('<a class="src" target="_blank" rel="noopener" href="' + esc(s.url) + '">🔗 ' + esc(s.label) + '</a>');
       });
+      var lapor = (tempatDariServer && t.id) ?
+        '<button type="button" class="tp-lapor" data-id="' + t.id + '">⚠️ Lapor maklumat salah</button>' +
+        '<div class="tp-form" hidden><select class="tp-sebab">' + SEBAB.map(function (s) { return '<option>' + s + '</option>'; }).join('') +
+        '</select><input class="tp-catat" maxlength="300" placeholder="Nota (tak wajib), contoh: nombor baru 01x-xxx">' +
+        '<button type="button" class="tp-hantar" data-id="' + t.id + '">Hantar laporan</button></div>' : '';
       return '<li>' +
         '<div class="tp-nama">' + j.ikon + ' ' + esc(t.nama) + '</div>' +
         '<div class="tp-kaw">📍 ' + esc(t.kawasan) + '</div>' +
@@ -217,10 +250,27 @@
         (t.harga ? '<div class="tp-harga">💰 ' + esc(t.harga) + '</div>' : '') +
         (t.nota ? '<div class="tp-nota">' + esc(t.nota) + '</div>' : '') +
         (lama ? '<span class="tp-lama">Sumber ' + t.tahun + ': nombor mungkin dah tak aktif</span>' : '') +
-        '<div class="tp-btn">' + btn.join('') + '</div>' +
+        '<div class="tp-btn">' + btn.join('') + '</div>' + lapor +
         '</li>';
     }).join('');
   }
+  $('tempatSenarai').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var li = b.closest('li');
+    if (b.classList.contains('tp-lapor')) {
+      var f = li.querySelector('.tp-form');
+      f.hidden = !f.hidden;
+    } else if (b.classList.contains('tp-hantar')) {
+      b.disabled = true;
+      api('lapor', { body: { tempat_id: Number(b.dataset.id), sebab: li.querySelector('.tp-sebab').value, nota: li.querySelector('.tp-catat').value } })
+        .then(function () {
+          li.querySelector('.tp-form').hidden = true;
+          li.querySelector('.tp-lapor').outerHTML = '<div class="tp-nota">✅ Terima kasih, laporan dihantar.</div>';
+        })
+        .catch(function (err) { toast(err.message); b.disabled = false; });
+    }
+  });
 
   $('keKira').addEventListener('click', function () {
     $('kOrang').value = pilihan.orang;
@@ -255,8 +305,73 @@
   });
 
   // ================= TAB 3: REKOD =================
-  var rekod = baca(KUNCI, []);
-  if (!Array.isArray(rekod)) rekod = [];
+  // Dua mod: (1) telefon sahaja (localStorage) bila belum masuk kumpulan, (2) kumpulan (database server).
+  var KUNCI_KUMP = 'memancing.kumpulan.v1';
+  var kump = baca(KUNCI_KUMP, null); // { kod, nama, saya }
+  var rekodTempatan = baca(KUNCI, []);
+  if (!Array.isArray(rekodTempatan)) rekodTempatan = [];
+  var rekod = [];
+
+  function modKumpulan() { return !!(kump && kump.kod); }
+
+  function paparKumpulan() {
+    var masuk = modKumpulan();
+    $('kumpLuar').hidden = masuk;
+    $('kumpDalam').hidden = !masuk;
+    if (masuk) {
+      $('kumpNama').textContent = kump.nama;
+      $('kumpSaya').textContent = kump.saya || '-';
+      $('senaraiTajuk').textContent = 'Senarai trip kumpulan';
+    } else {
+      $('senaraiTajuk').textContent = 'Senarai trip (dalam telefon ini)';
+    }
+  }
+
+  function muatRekod() {
+    if (!modKumpulan()) { rekod = rekodTempatan; paparRekod(); return Promise.resolve(); }
+    $('kosong').textContent = 'Memuatkan rekod kumpulan...';
+    return api('rekod_senarai', { kod: kump.kod }).then(function (d) {
+      rekod = d.rekod || [];
+      if (d.kumpulan && d.kumpulan !== kump.nama) { kump.nama = d.kumpulan; tulis(KUNCI_KUMP, kump); paparKumpulan(); }
+      paparRekod();
+    }).catch(function (err) {
+      rekod = []; paparRekod();
+      $('kosong').hidden = false;
+      $('kosong').textContent = 'Tidak dapat muat rekod kumpulan: ' + err.message;
+    });
+  }
+
+  function masukKumpulan(cipta) {
+    var kod = $('kKod').value.trim();
+    var saya = $('kSaya').value.trim();
+    var namaK = $('kNamaKump').value.trim();
+    if (kod.length < 6) { toast('Kod mesti sekurang-kurangnya 6 aksara'); return; }
+    if (!saya) { toast('Isi nama anda'); $('kSaya').focus(); return; }
+    if (cipta && !namaK) { toast('Isi nama kumpulan'); $('kNamaKump').focus(); return; }
+    var p = cipta ? api('kumpulan_cipta', { body: { kod: kod, nama: namaK } }) : api('kumpulan_masuk', { kod: kod, body: {} });
+    p.then(function (d) {
+      kump = { kod: kod, nama: d.nama, saya: saya };
+      tulis(KUNCI_KUMP, kump);
+      $('kKod').value = '';
+      paparKumpulan();
+      resetBorang();
+      toast(cipta ? 'Kumpulan dicipta. Kongsi kod dengan kawan.' : 'Masuk kumpulan ' + d.nama);
+      return muatRekod();
+    }).catch(function (err) { toast(err.message); });
+  }
+  $('kMasuk').addEventListener('click', function () { masukKumpulan(false); });
+  $('kCipta').addEventListener('click', function () {
+    var w = $('kCiptaWrap');
+    if (w.hidden) { w.hidden = false; $('kNamaKump').focus(); return; }
+    masukKumpulan(true);
+  });
+  $('kKeluar').addEventListener('click', function () {
+    if (!window.confirm('Keluar dari kumpulan "' + kump.nama + '"? Rekod kumpulan kekal di server.')) return;
+    kump = null;
+    try { localStorage.removeItem(KUNCI_KUMP); } catch (e) {}
+    paparKumpulan(); resetBorang(); muatRekod();
+  });
+  $('kSegar').addEventListener('click', function () { muatRekod().then(function () { toast('Rekod dikemas kini'); }); });
 
   function resetBorang() {
     $('formRekod').reset();
@@ -265,8 +380,9 @@
     $('rOrang').value = pilihan.orang || 5;
     if (pilihan.jenis) $('rJenis').value = pilihan.jenis;
     if (pilihan.negeri) $('rNegeri').value = pilihan.negeri;
-    $('formTajuk').textContent = 'Tambah rekod trip';
+    $('formTajuk').textContent = modKumpulan() ? 'Tambah rekod trip (kumpulan)' : 'Tambah rekod trip';
     $('rSimpan').textContent = 'Simpan';
+    $('rSimpan').disabled = false;
     $('rBatal').hidden = true;
   }
 
@@ -284,12 +400,24 @@
       ikan: $('rIkan').value.trim(),
       catatan: $('rCatatan').value.trim()
     };
-    if (id) {
-      rekod = rekod.map(function (r) { return r.id === id ? data : r; });
-    } else {
-      rekod.push(data);
+    if (modKumpulan()) {
+      data.id = id || 0;
+      data.oleh = kump.saya || '';
+      $('rSimpan').disabled = true;
+      api('rekod_simpan', { kod: kump.kod, body: data }).then(function () {
+        toast(id ? 'Rekod kumpulan dikemas kini' : 'Rekod disimpan ke kumpulan');
+        resetBorang();
+        return muatRekod();
+      }).catch(function (err) { toast(err.message); $('rSimpan').disabled = false; });
+      return;
     }
-    if (tulis(KUNCI, rekod)) {
+    if (id) {
+      rekodTempatan = rekodTempatan.map(function (r) { return r.id === id ? data : r; });
+    } else {
+      rekodTempatan.push(data);
+    }
+    if (tulis(KUNCI, rekodTempatan)) {
+      rekod = rekodTempatan;
       toast(id ? 'Rekod dikemas kini' : 'Rekod disimpan');
       resetBorang();
       paparRekod();
@@ -303,6 +431,7 @@
       return (b.tarikh || '').localeCompare(a.tarikh || '') || Number(b.id) - Number(a.id);
     });
     $('kosong').hidden = senarai.length > 0;
+    $('kosong').textContent = modKumpulan() ? 'Belum ada rekod dalam kumpulan ini.' : 'Belum ada rekod. Tambah trip pertama di atas.';
     $('senarai').innerHTML = senarai.map(function (r) {
       var j = JENIS[r.jenis] || { nama: r.jenis, ikon: '🎣' };
       var seorang = r.orang ? r.kos / r.orang : 0;
@@ -312,6 +441,7 @@
           rm(r.kos, 2) + ' (' + rm(seorang, 2) + '/orang)</div>' +
         (r.ikan ? '<div class="li-ikan">🐟 ' + esc(r.ikan) + '</div>' : '') +
         (r.catatan ? '<div class="li-cat">' + esc(r.catatan) + '</div>' : '') +
+        (r.oleh ? '<div class="li-oleh">👤 ' + esc(r.oleh) + '</div>' : '') +
         '<div class="li-act"><button type="button" class="edit">✏️ Ubah</button>' +
         '<button type="button" class="del">🗑️ Padam</button></div>' +
         '</li>';
@@ -328,13 +458,20 @@
     var btn = e.target.closest('button');
     if (!btn) return;
     var id = btn.closest('li').dataset.id;
-    var r = rekod.find(function (x) { return x.id === id; });
+    var r = rekod.find(function (x) { return String(x.id) === id; });
     if (!r) return;
     if (btn.classList.contains('del')) {
       if (!window.confirm('Padam rekod "' + (r.tempat || JENIS[r.jenis].nama) + '"?')) return;
-      rekod = rekod.filter(function (x) { return x.id !== id; });
-      tulis(KUNCI, rekod);
       if ($('rId').value === id) resetBorang();
+      if (modKumpulan()) {
+        api('rekod_padam', { kod: kump.kod, body: { id: Number(id) } })
+          .then(function () { toast('Rekod dipadam'); return muatRekod(); })
+          .catch(function (err) { toast(err.message); });
+        return;
+      }
+      rekodTempatan = rekodTempatan.filter(function (x) { return x.id !== id; });
+      tulis(KUNCI, rekodTempatan);
+      rekod = rekodTempatan;
       paparRekod();
       toast('Rekod dipadam');
     } else if (btn.classList.contains('edit')) {
@@ -356,11 +493,30 @@
 
   // ---------- Mula ----------
   $('kawasan').value = pilihan.kawasan || '';
+  if (kump && kump.saya) $('kSaya').value = kump.saya;
   setOrang(pilihan.orang || 5);
   paparPilihan();
+  paparKumpulan();
   resetBorang();
-  paparRekod();
+  muatRekod();
+  muatTempat();
   kiraKos();
+
+  // ---------- Install (PWA, macam APK) ----------
+  var promptInstall = null;
+  var dahInstall = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    promptInstall = e;
+    if (!dahInstall) $('btnInstall').hidden = false;
+  });
+  $('btnInstall').addEventListener('click', function () {
+    if (!promptInstall) return;
+    promptInstall.prompt();
+    promptInstall.userChoice.then(function () { promptInstall = null; $('btnInstall').hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { $('btnInstall').hidden = true; toast('App dipasang di skrin utama'); });
+  if (!dahInstall && /iphone|ipad|ipod/i.test(navigator.userAgent)) $('installIos').hidden = false;
 
   // ---------- PWA ----------
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

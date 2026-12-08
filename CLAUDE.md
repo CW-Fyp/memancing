@@ -1,7 +1,8 @@
 # Memancing — CLAUDE.md
 
 ## Ringkasan sistem
-Web app (PWA) memancing untuk telefon. HTML/CSS/JS biasa, tiada backend, tiada build.
+Web app (PWA, boleh install macam APK — butang 📲 Install app) memancing untuk telefon.
+HTML/CSS/JS + satu API PHP (`api/api.php`) dengan MySQL. Tiada build.
 Repo: CW-Fyp/memancing → **Live: https://memancing.unisoc.cc** (cPanel unisoc.cc, user unisoccc)
 
 3 tab:
@@ -10,19 +11,29 @@ Repo: CW-Fyp/memancing → **Live: https://memancing.unisoc.cc** (cPanel unisoc.
    butang ke Google, Google Maps, TikTok, YouTube. Kata carian boleh diubah sendiri.
    - Google: `<jenis> <kawasan> <negeri> <N> orang harga`
    - Maps/TikTok/YouTube: `<jenis> <kawasan> <negeri>` (pendek, hasil lebih banyak)
-   - **Direktori tempat** (bawah butang carian): senarai tempat sebenar ikut jenis + negeri dari `data/tempat.js`,
-     dengan butang Call, WhatsApp (nombor mudah alih sahaja) dan pautan Sumber. Label amaran jika sumber < 2020.
+   - **Direktori tempat** (bawah butang carian): dari database (`api?a=tempat`), sandaran offline `data/tempat.json`.
+     Butang Call, WhatsApp (nombor mudah alih sahaja), Sumber, dan **⚠️ Lapor maklumat salah** (masuk jadual laporan).
+     Label amaran jika sumber < 2020.
 2. **Kira Kos** — sewa, umpan & ais, minyak & tol, makan, lain-lain ÷ bilangan orang.
    Butang "Simpan sebagai rekod trip" isi borang rekod secara automatik.
 3. **Rekod** — tambah/ubah/padam trip (tarikh, orang, jenis, negeri, tempat, kos, ikan, catatan).
    Statistik: jumlah trip, jumlah belanja, purata seorang.
+   - **Kumpulan**: masuk/cipta dengan kod kumpulan (min 6 aksara, tak peka huruf besar/kecil) + nama anda.
+     Dalam kumpulan, rekod disimpan di database dan dikongsi; setiap rekod tunjuk 👤 pencipta (kekal walau diubah orang lain).
+     Tanpa kumpulan, rekod kekal dalam localStorage telefon (rekod lama tidak dipindah — keputusan pengguna).
+4. **Admin** (`admin.html`, noindex) — kata laluan admin: urus tempat (tambah/ubah/sembunyi/padam), semak & tanda selesai laporan,
+   statistik kumpulan & rekod.
 
 ## Struktur fail
 - `index.html` — semua tab & borang
 - `style.css` — gaya (mobile-first, tema laut)
 - `app.js` — semua logik (IIFE, tiada library)
 - `manifest.json`, `sw.js` — PWA (boleh install ke skrin utama, buka offline)
-- `data/tempat.js` — direktori 41 tempat (window.TEMPAT, window.DISEMAK). Edit fail ini untuk tambah/buang tempat.
+- `admin.html` — halaman admin
+- `api/api.php` — API (PDO; MySQL di pelayan, SQLite untuk ujian tempatan). Jadual `mc_*` dicipta automatik.
+  Tindakan: ping, tempat, kumpulan_cipta/masuk, rekod_senarai/simpan/padam, lapor, admin_*.
+- `api/config.sample.php` — contoh. `api/config.php` sebenar HANYA di pelayan (.gitignore).
+- `data/tempat.json` — data awal 41 tempat (seed ke DB bila jadual kosong) + sandaran offline.
 - `icons/` — icon.svg, icon-192.png, icon-512.png
 
 ## Keputusan penting
@@ -38,7 +49,9 @@ Repo: CW-Fyp/memancing → **Live: https://memancing.unisoc.cc** (cPanel unisoc.
     reset ke origin/main + salin fail + log ke `~/memancing-autodeploy.log`. Skrip hanya di pelayan (corak sama kota-liar).
   - Aliran kerja: ubah → push ke GitHub main → live dalam ≤10 minit. Ingat naikkan VERSI dalam sw.js.
   - Database MySQL `unisoccc_memancing`, user `unisoccc_memancing` (ALL PRIVILEGES). Kata laluan dalam
-    `~/memancing-db.txt` di pelayan sahaja — JANGAN masuk GitHub. App belum guna database.
+    `~/memancing-db.txt` di pelayan sahaja (juga kata laluan admin) — JANGAN masuk GitHub.
+  - Jadual: mc_meta, mc_kumpulan (kod_hash sha256), mc_rekod, mc_tempat, mc_laporan, mc_cubaan (had cubaan: kod 20/jam,
+    admin 10/jam, cipta kumpulan 5/jam, lapor 10/jam setiap IP).
   - Fail baru dalam app perlu ditambah dalam senarai cp di `.cpanel.yml` DAN `~/memancing-autodeploy.sh`.
 - Direktori: nombor hanya dimasukkan jika tertera di sumber. Tiada nombor = papar "Tiada nombor dalam sumber".
   qlista.com tak boleh dibaca terus (robots), data diambil dari petikan carian.
@@ -52,10 +65,13 @@ Repo: CW-Fyp/memancing → **Live: https://memancing.unisoc.cc** (cPanel unisoc.
 
 - 2026-12-08 (v2.1): Live di memancing.unisoc.cc, GitHub → cPanel auto deploy (cron 10 minit), database dicipta.
 
+- 2026-12-08 (v3): Database digunakan — kumpulan & rekod dikongsi, tempat dari DB, laporan, halaman admin,
+  butang Install app. Diuji tempatan (SQLite) & live (MySQL).
+
 ## Isu tertunggak / cadangan
-- Database belum digunakan (cadangan: sync rekod trip antara kawan).
+- Mod kumpulan perlu internet (tiada baris gilir offline).
+- Kod kumpulan = satu-satunya kunci; sesiapa tahu kod boleh ubah/padam rekod kumpulan.
 - Nombor tidak disahkan dengan menelefon; sebahagian sumber lama (2012–2017).
 - Perlis: tiada kelong / rumah rakit ditemui.
 - Tiada backup/eksport data (kalau clear browser, rekod hilang).
-- Tiada sync antara telefon kawan-kawan.
 - Negeri lain belum ada (hanya Kedah, P. Pinang, Perlis, Perak).

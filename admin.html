@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b3d5c">
+  <title>Admin Memancing</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding-bottom: 30px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .tabs button { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--laut); background: #fff; color: var(--laut); font-weight: 700; }
+    .tabs button.on { background: var(--laut); color: #fff; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .item { border: 1.5px solid var(--garis); border-radius: 12px; padding: 12px; margin-top: 10px; background: #fff; }
+    .item.selesai { opacity: .55; }
+    .item b { overflow-wrap: anywhere; }
+    .meta { font-size: .82rem; color: var(--kelabu); margin-top: 3px; overflow-wrap: anywhere; }
+    .acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .acts button { flex: 1; min-height: 38px; border-radius: 8px; border: 1.5px solid var(--garis); background: #fff; font-size: .85rem; }
+    .acts .del { color: var(--merah); }
+    .badge { display: inline-block; font-size: .72rem; border-radius: 6px; padding: 2px 6px; background: #fde2e2; color: var(--merah); }
+    .badge.ok { background: #dcf5e9; color: var(--hijau); }
+    .badge.off { background: #eee; color: #666; }
+    .chk { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: .9rem; }
+    textarea { font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎣 Admin Memancing</h1>
+    <p>Urus senarai tempat & laporan pengguna</p>
+  </header>
+  <main>
+    <form class="card" id="login">
+      <h2>Log masuk admin</h2>
+      <label class="field">Kata laluan admin
+        <input type="password" id="pw" autocomplete="current-password" required>
+      </label>
+      <button class="btn-primary" type="submit">Masuk</button>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="stats">
+        <div><small>Laporan baru</small><strong id="stLap">0</strong></div>
+        <div><small>Kumpulan</small><strong id="stKump">0</strong></div>
+        <div><small>Rekod trip</small><strong id="stRek">0</strong></div>
+      </div>
+      <div class="tabs">
+        <button type="button" class="on" data-t="laporan">⚠️ Laporan</button>
+        <button type="button" data-t="tempat">📍 Tempat</button>
+      </div>
+
+      <section id="t-laporan">
+        <p class="empty" id="lapKosong" hidden>Tiada laporan.</p>
+        <div id="lapSenarai"></div>
+      </section>
+
+      <section id="t-tempat" hidden>
+        <form class="card" id="fTempat" autocomplete="off">
+          <h2 id="fTajuk">Tambah tempat</h2>
+          <input type="hidden" id="tId">
+          <label class="field">Nama tempat / tekong<input id="tNama" maxlength="150" required></label>
+          <div class="row3">
+            <label class="field">Jenis
+              <select id="tJenis"><option value="kelong">Kelong</option><option value="rakit">Rumah Rakit</option><option value="bot">Bot</option><option value="pulau">Pulau</option></select>
+            </label>
+            <label class="field">Negeri
+              <select id="tNegeri"><option>Kedah</option><option>Pulau Pinang</option><option>Perlis</option><option>Perak</option></select>
+            </label>
+          </div>
+          <label class="field">Kawasan / jeti<input id="tKawasan" maxlength="200"></label>
+          <label class="field">Telefon (asingkan dengan koma)<input id="tTel" placeholder="019-123 4567, 04-123 4567"></label>
+          <label class="field">Harga (tak wajib)<input id="tHarga" maxlength="300"></label>
+          <label class="field">Nota (tak wajib)<input id="tNota" maxlength="300"></label>
+          <label class="field">Sumber (satu baris: Label | https://pautan)
+            <textarea id="tSumber" rows="3" placeholder="Facebook | https://www.facebook.com/..."></textarea>
+          </label>
+          <div class="row3">
+            <label class="field">Tahun sumber<input id="tTahun" type="number" min="2000" max="2100" inputmode="numeric"></label>
+            <label class="chk"><input type="checkbox" id="tAktif" checked> Papar dalam app</label>
+          </div>
+          <div class="btnrow">
+            <button class="btn-primary" type="submit" id="tSimpan">Simpan</button>
+            <button class="btn-ghost" type="button" id="tBatal" hidden>Batal</button>
+          </div>
+        </form>
+        <div class="card">
+          <div class="row3">
+            <select id="cNegeri" class="field"><option value="">Semua negeri</option><option>Kedah</option><option>Pulau Pinang</option><option>Perlis</option><option>Perak</option></select>
+            <select id="cJenis" class="field"><option value="">Semua jenis</option><option value="kelong">Kelong</option><option value="rakit">Rumah Rakit</option><option value="bot">Bot</option><option value="pulau">Pulau</option></select>
+          </div>
+          <label class="field">Cari nama<input id="cNama" placeholder="Taip nama..."></label>
+          <p class="hint" id="tBil"></p>
+          <div id="tSenarai"></div>
+        </div>
+      </section>
+      <button class="btn-ghost" type="button" id="keluar">Log keluar</button>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var PW = '';
+  try { PW = sessionStorage.getItem('memancing.admin') || ''; } catch (e) {}
+  var TEMPAT = [], LAPORAN = [];
+  var JN = { kelong: 'Kelong', rakit: 'Rumah Rakit', bot: 'Bot', pulau: 'Pulau' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var tt;
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 2500); }
+  function api(a, body) {
+    var init = { method: body ? 'POST' : 'GET', headers: { 'X-Admin': PW, 'Accept': 'application/json' }, cache: 'no-store' };
+    if (body) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(body); }
+    return fetch('api/api.php?a=' + a, init).then(function (r) { return r.json(); }, function () { return { ok: false, ralat: 'Tiada sambungan' }; })
+      .then(function (d) { if (!d || !d.ok) throw new Error((d && d.ralat) || 'Ralat'); return d; });
+  }
+
+  $('login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    PW = $('pw').value;
+    api('admin_masuk', {}).then(function () {
+      try { sessionStorage.setItem('memancing.admin', PW); } catch (e2) {}
+      mula();
+    }).catch(function (err) { toast(err.message); });
+  });
+  $('keluar').addEventListener('click', function () {
+    PW = ''; try { sessionStorage.removeItem('memancing.admin'); } catch (e) {}
+    location.reload();
+  });
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      $('t-laporan').hidden = b.dataset.t !== 'laporan';
+      $('t-tempat').hidden = b.dataset.t !== 'tempat';
+    });
+  });
+
+  function mula() {
+    $('login').hidden = true; $('panel').hidden = false;
+    muatLaporan(); muatTempat();
+  }
+
+  // ----- Laporan -----
+  function muatLaporan() {
+    return api('admin_laporan').then(function (d) {
+      LAPORAN = d.laporan || [];
+      $('stKump').textContent = d.statistik.kumpulan; $('stRek').textContent = d.statistik.rekod;
+      $('stLap').textContent = LAPORAN.filter(function (l) { return l.status === 'baru'; }).length;
+      $('lapKosong').hidden = LAPORAN.length > 0;
+      $('lapSenarai').innerHTML = LAPORAN.map(function (l) {
+        var tarikh = new Date(l.dicipta * 1000).toLocaleString('ms-MY');
+        return '<div class="item ' + (l.status === 'selesai' ? 'selesai' : '') + '">' +
+          '<span class="badge ' + (l.status === 'selesai' ? 'ok' : '') + '">' + esc(l.status) + '</span> ' +
+          '<b>' + esc(l.nama || '(tempat dipadam)') + '</b>' +
+          '<div class="meta">' + esc(JN[l.jenis] || '') + ' · ' + esc(l.negeri || '') + ' · ' + esc((l.telefon || []).join(', ')) + '</div>' +
+          '<div class="meta">⚠️ ' + esc(l.sebab) + (l.nota ? ' — ' + esc(l.nota) : '') + '</div>' +
+          '<div class="meta">' + esc(tarikh) + '</div>' +
+          '<div class="acts">' +
+            (l.nama ? '<button type="button" data-ubah="' + l.tempat_id + '">✏️ Ubah tempat</button>' : '') +
+            '<button type="button" data-status="' + l.id + '" data-ke="' + (l.status === 'baru' ? 'selesai' : 'baru') + '">' +
+            (l.status === 'baru' ? '✅ Tanda selesai' : '↩️ Buka semula') + '</button>' +
+          '</div></div>';
+      }).join('');
+    }).catch(gagal);
+  }
+  $('lapSenarai').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.status) {
+      api('admin_laporan_status', { id: Number(b.dataset.status), status: b.dataset.ke }).then(muatLaporan).catch(gagal);
+    } else if (b.dataset.ubah) {
+      document.querySelector('.tabs button[data-t="tempat"]').click();
+      ubah(Number(b.dataset.ubah));
+    }
+  });
+
+  // ----- Tempat -----
+  function muatTempat() {
+    return api('admin_tempat').then(function (d) { TEMPAT = d.tempat || []; paparTempat(); }).catch(gagal);
+  }
+  function paparTempat() {
+    var n = $('cNegeri').value, j = $('cJenis').value, q = $('cNama').value.trim().toLowerCase();
+    var h = TEMPAT.filter(function (t) {
+      return (!n || t.negeri === n) && (!j || t.jenis === j) && (!q || t.nama.toLowerCase().indexOf(q) !== -1);
+    });
+    $('tBil').textContent = h.length + ' daripada ' + TEMPAT.length + ' tempat';
+    $('tSenarai').innerHTML = h.map(function (t) {
+      return '<div class="item">' + (t.aktif ? '' : '<span class="badge off">tersembunyi</span> ') + '<b>' + esc(t.nama) + '</b>' +
+        '<div class="meta">' + esc(JN[t.jenis]) + ' · ' + esc(t.negeri) + ' · ' + esc(t.kawasan) + '</div>' +
+        '<div class="meta">☎️ ' + esc(t.telefon.join(', ') || 'tiada') + (t.tahun ? ' · sumber ' + t.tahun : '') + '</div>' +
+        '<div class="acts"><button type="button" data-ubah="' + t.id + '">✏️ Ubah</button>' +
+        '<button type="button" class="del" data-padam="' + t.id + '">🗑️ Padam</button></div></div>';
+    }).join('');
+  }
+  ['cNegeri', 'cJenis', 'cNama'].forEach(function (id) { $(id).addEventListener('input', paparTempat); });
+  $('tSenarai').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ubah) ubah(Number(b.dataset.ubah));
+    if (b.dataset.padam) {
+      var t = TEMPAT.find(function (x) { return x.id === Number(b.dataset.padam); });
+      if (!t || !confirm('Padam "' + t.nama + '" terus? (Untuk sembunyi sahaja, ubah dan buang tanda "Papar dalam app")')) return;
+      api('admin_tempat_padam', { id: t.id }).then(function () { toast('Tempat dipadam'); muatTempat(); muatLaporan(); }).catch(gagal);
+    }
+  });
+  function resetF() {
+    $('fTempat').reset(); $('tId').value = ''; $('tAktif').checked = true;
+    $('fTajuk').textContent = 'Tambah tempat'; $('tSimpan').textContent = 'Simpan'; $('tBatal').hidden = true;
+  }
+  function ubah(id) {
+    var t = TEMPAT.find(function (x) { return x.id === id; }); if (!t) return;
+    $('tId').value = t.id; $('tNama').value = t.nama; $('tJenis').value = t.jenis; $('tNegeri').value = t.negeri;
+    $('tKawasan').value = t.kawasan; $('tTel').value = t.telefon.join(', '); $('tHarga').value = t.harga; $('tNota').value = t.nota;
+    $('tSumber').value = t.sumber.map(function (s) { return s.label + ' | ' + s.url; }).join('\n');
+    $('tTahun').value = t.tahun || ''; $('tAktif').checked = !!t.aktif;
+    $('fTajuk').textContent = 'Ubah tempat'; $('tSimpan').textContent = 'Kemas kini'; $('tBatal').hidden = false;
+    $('fTempat').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('tBatal').addEventListener('click', resetF);
+  $('fTempat').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var sumber = $('tSumber').value.split('\n').map(function (l) {
+      var p = l.split('|'); if (p.length < 2) return null;
+      return { label: p[0].trim(), url: p.slice(1).join('|').trim() };
+    }).filter(Boolean);
+    var data = {
+      id: Number($('tId').value) || 0, nama: $('tNama').value, jenis: $('tJenis').value, negeri: $('tNegeri').value,
+      kawasan: $('tKawasan').value, telefon: $('tTel').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+      harga: $('tHarga').value, nota: $('tNota').value, sumber: sumber, tahun: Number($('tTahun').value) || 0, aktif: $('tAktif').checked ? 1 : 0
+    };
+    api('admin_tempat_simpan', data).then(function () { toast(data.id ? 'Tempat dikemas kini' : 'Tempat ditambah'); resetF(); muatTempat(); }).catch(gagal);
+  });
+
+  function gagal(err) {
+    toast(err.message);
+    if (/admin salah/.test(err.message)) { PW = ''; try { sessionStorage.removeItem('memancing.admin'); } catch (e) {} $('login').hidden = false; $('panel').hidden = true; }
+  }
+  if (PW) api('admin_masuk', {}).then(mula).catch(function () { PW = ''; });
+})();
+</script>
+</body>
+</html>

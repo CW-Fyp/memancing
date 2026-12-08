@@ -15,6 +15,8 @@
   <header class="topbar">
     <h1>🎣 Memancing</h1>
     <p>Cari tempat · Kira kos · Rekod trip</p>
+    <button type="button" class="btn-install" id="btnInstall" hidden>📲 Install app</button>
+    <p class="install-ios" id="installIos" hidden>Untuk install di iPhone: tekan butang <b>Share</b> → <b>Add to Home Screen</b>.</p>
   </header>
 
   <main>
@@ -113,6 +115,35 @@
 
     <!-- ============ TAB 3: REKOD ============ -->
     <section id="tab-rekod" class="tab" aria-labelledby="nav-rekod" hidden>
+      <div class="card" id="kumpKad">
+        <div id="kumpLuar">
+          <h2>👥 Kumpulan memancing</h2>
+          <p class="hint">Masuk kumpulan untuk kongsi rekod trip dengan kawan-kawan. Tanpa kumpulan, rekod disimpan dalam telefon ini sahaja.</p>
+          <label class="field">Nama anda
+            <input type="text" id="kSaya" maxlength="50" placeholder="Contoh: Emran" autocomplete="nickname">
+          </label>
+          <label class="field">Kod kumpulan (min 6 aksara)
+            <input type="text" id="kKod" maxlength="40" placeholder="Contoh: GENGMANCING2026" autocomplete="off" autocapitalize="characters">
+          </label>
+          <div id="kCiptaWrap" hidden>
+            <label class="field">Nama kumpulan
+              <input type="text" id="kNamaKump" maxlength="80" placeholder="Contoh: Geng Mancing Kempas">
+            </label>
+          </div>
+          <div class="btnrow">
+            <button type="button" class="btn-primary" id="kMasuk">Masuk</button>
+            <button type="button" class="btn-ghost" id="kCipta">Cipta kumpulan baru</button>
+          </div>
+        </div>
+        <div id="kumpDalam" hidden>
+          <div class="kump-info">👥 <b id="kumpNama"></b><br><small>Anda: <span id="kumpSaya"></span></small></div>
+          <div class="btnrow">
+            <button type="button" class="btn-ghost" id="kSegar">🔄 Segar semula</button>
+            <button type="button" class="btn-ghost" id="kKeluar">Keluar kumpulan</button>
+          </div>
+        </div>
+      </div>
+
       <div class="stats">
         <div><small>Trip</small><strong id="sTrip">0</strong></div>
         <div><small>Jumlah belanja</small><strong id="sBelanja">RM 0</strong></div>
@@ -166,7 +197,7 @@
         </div>
       </form>
 
-      <h2 class="list-title">Senarai trip</h2>
+      <h2 class="list-title" id="senaraiTajuk">Senarai trip</h2>
       <p class="empty" id="kosong">Belum ada rekod. Tambah trip pertama di atas.</p>
       <ul class="list" id="senarai"></ul>
     </section>
@@ -180,7 +211,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="data/tempat.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

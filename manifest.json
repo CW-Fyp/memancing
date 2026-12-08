@@ -3,6 +3,7 @@
   "short_name": "Memancing",
   "description": "Cari tempat memancing, kira kos seorang dan catat rekod trip.",
   "lang": "ms",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
