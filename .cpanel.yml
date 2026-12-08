@@ -1,0 +1,7 @@
+---
+# Deploy automatik dalam cPanel (Git Version Control > Manage > Pull or Deploy > Deploy HEAD Commit)
+# Salin fail app sahaja ke folder subdomain memancing.unisoc.cc (CLAUDE.md & .git tidak disalin).
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/memancing.unisoc.cc/
+    - /bin/cp -R index.html style.css app.js sw.js manifest.json icons data $DEPLOYPATH
